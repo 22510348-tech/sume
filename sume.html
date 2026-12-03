@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الكلية الذكية الجامعية</title>
+<meta name="description" content="الكلية الذكية الجامعية - نحو تعليم جامعي ذكي ومستقبل واعد">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#081a35;
+  --blue:#123d70;
+  --gold:#d6ae63;
+  --light:#f5f7fb;
+  --white:#ffffff;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--light);
+  color:#17243a;
+}
+
+a {text-decoration:none;color:inherit}
+
+.container {
+  width:min(1180px,92%);
+  margin:auto;
+}
+
+/* HEADER */
+header {
+  background:rgba(8,26,53,.97);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 5px 25px #0002;
+}
+
+.nav {
+  min-height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-weight:900;
+  font-size:19px;
+}
+
+.logo-icon {
+  width:48px;height:48px;
+  border:2px solid var(--gold);
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:25px;
+}
+
+nav {
+  display:flex;
+  gap:25px;
+  font-size:14px;
+  font-weight:600;
+}
+
+nav a:hover {color:var(--gold)}
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 24px;
+  border-radius:8px;
+  font-weight:800;
+  transition:.3s;
+}
+
+.btn:hover {transform:translateY(-3px);background:#edca84}
+
+/* HERO */
+.hero {
+  min-height:620px;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+  linear-gradient(90deg,rgba(5,19,40,.90),rgba(8,26,53,.65)),
+  url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1900&q=85') center/cover;
+}
+
+.hero-content {max-width:720px;padding:100px 0}
+
+.hero-tag {
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid #d6ae6380;
+  background:#d6ae6315;
+  padding:8px 17px;
+  border-radius:30px;
+  margin-bottom:25px;
+  font-size:14px;
+}
+
+.hero h1 {
+  font-size:clamp(38px,6vw,66px);
+  line-height:1.5;
+  font-weight:900;
+  margin-bottom:20px;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero p {
+  color:#e1e8f3;
+  line-height:2.2;
+  font-size:17px;
+  margin-bottom:30px;
+}
+
+.hero-buttons {display:flex;gap:15px;flex-wrap:wrap}
+
+.btn-outline {
+  border:1px solid #ffffff80;
+  color:white;
+  padding:12px 24px;
+  border-radius:8px;
+  font-weight:700;
+}
+
+/* STATS */
+.stats {
+  background:white;
+  box-shadow:0 10px 40px #071a3510;
+  position:relative;
+  margin-top:-45px;
+  border-radius:15px;
+  padding:35px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.stat {text-align:center}
+.stat strong {
+  display:block;
+  font-size:32px;
+  color:var(--blue);
+  font-weight:900;
+}
+.stat span {color:#68758a;font-size:14px}
+
+/* GENERAL */
+section {padding:90px 0}
+
+.section-head {
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 45px;
+}
+
+.section-head small {
+  color:#b38a40;
+  font-weight:800;
+}
+
+.section-head h2 {
+  font-size:34px;
+  color:var(--navy);
+  margin:12px 0;
+}
+
+.section-head p {color:#718096;line-height:2}
+
+/* ABOUT */
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.about-image img {
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:20px 20px 0 #d6ae6330;
+}
+
+.about-text h2 {
+  font-size:35px;
+  color:var(--navy);
+  margin-bottom:20px;
+}
+
+.about-text p {line-height:2.2;color:#68758a;margin-bottom:20px}
+
+/* PROGRAMS */
+.programs {background:#edf1f7}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+.card {
+  background:white;
+  padding:32px 25px;
+  border-radius:15px;
+  border:1px solid #e8edf4;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-9px);
+  box-shadow:0 20px 40px #10294a15;
+}
+
+.card-icon {
+  width:60px;height:60px;
+  display:grid;place-items:center;
+  background:#f5eddf;
+  color:#a77d34;
+  border-radius:15px;
+  font-size:27px;
+  margin-bottom:22px;
+}
+
+.card h3 {color:var(--navy);margin-bottom:12px;font-size:19px}
+.card p {color:#778397;line-height:2;font-size:14px}
+
+/* ADMISSION */
+.admission {
+  background:linear-gradient(120deg,#081a35,#164777);
+  color:white;
+  text-align:center;
+  border-radius:20px;
+  padding:65px 25px;
+}
+
+.admission h2 {font-size:34px;margin-bottom:15px}
+.admission p {color:#d6e1ef;margin-bottom:25px;line-height:2}
+
+/* NEWS */
+.news-card {
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 8px 30px #00000008;
+}
+
+.news-card img {width:100%;height:210px;object-fit:cover}
+.news-card .news-content {padding:22px}
+.news-card h3 {color:var(--navy);margin:10px 0}
+.news-card p {font-size:14px;line-height:2;color:#778397}
+
+/* FOOTER */
+footer {
+  background:#06152b;
+  color:white;
+  padding:65px 0 20px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:40px;
+}
+
+footer h3 {color:var(--gold);margin-bottom:18px}
+footer p,footer li {color:#aebbd0;line-height:2.2;font-size:14px}
+footer ul {list-style:none}
+footer a:hover {color:var(--gold)}
+
+.copyright {
+  border-top:1px solid #ffffff20;
+  text-align:center;
+  padding-top:20px;
+  color:#9aa9bf;
+  font-size:13px;
+}
+
+@media(max-width:850px) {
+  nav {display:none}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .about-grid {grid-template-columns:1fr}
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .footer-grid {grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:550px) {
+  .logo {font-size:15px}
+  .logo-icon {width:40px;height:40px}
+  .nav .btn {padding:9px 12px;font-size:12px}
+  .cards {grid-template-columns:1fr}
+  .stats {padding:20px}
+  .hero {min-height:550px}
+  .footer-grid {grid-template-columns:1fr}
+  section {padding:65px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+  <a href="#" class="logo">
+    <div class="logo-icon">✦</div>
+    <span>الكلية الذكية الجامعية</span>
+  </a>
+
+  <nav>
+    <a href="#">الرئيسية</a>
+    <a href="#about">عن الكلية</a>
+    <a href="#programs">التخصصات</a>
+    <a href="#admission">القبول والتسجيل</a>
+    <a href="#news">الأخبار</a>
+    <a href="#contact">اتصل بنا</a>
+  </nav>
+
+  <a href="#admission" class="btn">قدّم الآن</a>
+</div>
+</header>
+
+<main>
+
+<div class="hero">
+<div class="container">
+<div class="hero-content">
+  <div class="hero-tag">مستقبل التعليم يبدأ من هنا</div>
+  <h1>الكلية الذكية الجامعية<br><span>نصنع المعرفة ونبني المستقبل</span></h1>
+  <p>
+    بيئة تعليمية عصرية تجمع بين المعرفة الأكاديمية
+    والتكنولوجيا الحديثة، لنمنح طلبتنا تجربة تعليمية
+    متميزة تؤهلهم للنجاح والإبداع.
+  </p>
+  <div class="hero-buttons">
+    <a href="#programs" class="btn">اكتشف تخصصاتنا</a>
+    <a href="#about" class="btn-outline">تعرف على الكلية</a>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="container">
+<div class="stats">
+  <div class="stat"><strong>+</strong><span>برامج أكاديمية</span></div>
+  <div class="stat"><strong>+</strong><span>أعضاء هيئة التدريس</span></div>
+  <div class="stat"><strong>+</strong><span>طلبة الكلية</span></div>
+  <div class="stat"><strong>100%</strong><span>طموح نحو المستقبل</span></div>
+</div>
+</div>
+
+<section id="about">
+<div class="container about-grid">
+  <div class="about-image">
+    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85" alt="الحياة الجامعية">
+  </div>
+  <div class="about-text">
+    <small>من نحن</small>
+    <h2>تعليم ذكي لمستقبل أفضل</h2>
+    <p>
+      الكلية الذكية الجامعية تسعى إلى توفير بيئة
+      تعليمية متطورة تركز على الابتكار والتكنولوجيا
+      وتنمية المهارات العلمية والعملية لدى الطلبة.
+    </p>
+    <p>
+      نؤمن بأن التعليم هو أساس التقدم، وأن الاستثمار
+      في العقول الشابة هو الطريق نحو مستقبل أفضل.
+    </p>
+    <a href="#contact" class="btn">تواصل معنا</a>
+  </div>
+</div>
+</section>
+
+<section class="programs" id="programs">
+<div class="container">
+  <div class="section-head">
+    <small>برامجنا الأكاديمية</small>
+    <h2>اكتشف عالم تخصصاتنا</h2>
+    <p>مسارات تعليمية تساعد الطلبة على تطوير قدراتهم وصناعة مستقبلهم.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">💻</div>
+      <h3>تكنولوجيا المعلومات</h3>
+      <p>التقنيات الرقمية والبرمجيات والحلول التكنولوجية الحديثة.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>إدارة الأعمال</h3>
+      <p>المهارات الإدارية والتخطيط والقيادة وريادة الأعمال.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎓</div>
+      <h3>البرامج الأكاديمية</h3>
+      <p>مسارات تعليمية متخصصة لبناء المهارات والمعرفة.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="admission">
+<div class="container">
+<div class="admission">
+  <h2>مستقبلك الجامعي يبدأ بخطوة</h2>
+  <p>اكتشف فرصتك التعليمية وابدأ رحلتك نحو مستقبل مليء بالإنجازات.</p>
+  <a href="mailto:info@example.com" class="btn">استفسر عن التسجيل</a>
+</div>
+</div>
+</section>
+
+<section id="news">
+<div class="container">
+  <div class="section-head">
+    <small>آخر المستجدات</small>
+    <h2>أخبار وإعلانات الكلية</h2>
+    <p>تابع آخر الأخبار والفعاليات والإعلانات الأكاديمية.</p>
+  </div>
+  <div class="cards">
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="الأنشطة الجامعية">
+      <div class="news-content">
+        <small>أخبار الكلية</small>
+        <h3>الأنشطة والفعاليات الجامعية</h3>
+        <p>تابع الفعاليات والأنشطة التعليمية والثقافية في الكلية.</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="التعليم">
+      <div class="news-content">
+        <small>إعلانات</small>
+        <h3>إعلانات وشؤون الطلبة</h3>
+        <p>مساحة لمتابعة الإعلانات والتعليمات الأكاديمية المهمة.</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="العمل الجماعي">
+      <div class="news-content">
+        <small>مجتمع الكلية</small>
+        <h3>التميز والإبداع</h3>
+        <p>نسلط الضوء على الإنجازات والمبادرات الطلابية.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer id="contact">
+<div class="container">
+<div class="footer-grid">
+  <div>
+    <h3>الكلية الذكية الجامعية</h3>
+    <p>نحو تعليم جامعي عصري، ومعرفة تصنع المستقبل، وبيئة أكاديمية تشجع على الإبداع والتميز.</p>
+  </div>
+  <div>
+    <h3>روابط مهمة</h3>
+    <ul>
+      <li><a href="#about">عن الكلية</a></li>
+      <li><a href="#programs">التخصصات</a></li>
+      <li><a href="#admission">القبول والتسجيل</a></li>
+      <li><a href="#news">الأخبار</a></li>
+    </ul>
+  </div>
+  <div>
+    <h3>تواصل معنا</h3>
+    <p>البريد الإلكتروني: يضاف لاحقاً</p>
+    <p>الهاتف: يضاف لاحقاً</p>
+    <p>العنوان: يضاف لاحقاً</p>
+  </div>
+</div>
+<div class="copyright">
+  © 2026 الكلية الذكية الجامعية - جميع الحقوق محفوظة
+</div>
+</div>
+</footer>
+
+</body>
+</html>
